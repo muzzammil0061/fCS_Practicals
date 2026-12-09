@@ -1,0 +1,37 @@
+PRACTICAL 12 (Lab No. 26-28)
+Virtualization: creating and using a virtual machine in a virtualization environment
+Student : Muzzammil | Roll No : 2610990061 | BE (CSE), Sem 1 | Chitkara University
+Subject : Fundamentals of Computer Science | CO : CO5
+======================================================================
+NO CODE FOR THIS PRACTICAL - hypervisor GUI steps; the small commands used inside the
+guest are listed below.
+
+AIM
+Understand the concept of virtualization by creating and using a virtual machine in a
+virtualization environment.
+
+CONCEPTS USED
+- Virtualization: running several isolated operating systems on one physical computer.
+- Hypervisor    : software (VirtualBox / VMware) that creates and runs virtual machines.
+- Host and guest: host = physical machine; guest = the virtual machine.
+- Resources     : CPU cores, memory and disk space are allocated to each guest.
+
+PROCEDURE
+ 1. Download and install Oracle VirtualBox on the host computer.
+ 2. Click New -> name "Ubuntu-Muzzammil" -> select Ubuntu ISO ->
+    2 GB memory, 2 CPU cores, 25 GB disk -> Finish.
+ 3. Click Start, complete the Ubuntu installation, open the terminal in the guest.
+ 4. Inside the guest run:
+      cat /etc/os-release | head -n 2
+      nproc          (should show 2)
+      free -h        (about 2 GB total)
+ 5. Take a snapshot from the Machine menu.
+
+OBSERVATION
+The guest OS runs independently of the host; its resources are limited by the settings
+chosen while creating the virtual machine.
+
+SCREENSHOTS TO TAKE: VM settings, guest terminal output, snapshot.
+
+RESULT
+A virtual machine was created and used in VirtualBox, demonstrating virtualization.

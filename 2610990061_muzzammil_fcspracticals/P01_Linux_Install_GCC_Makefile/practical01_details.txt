@@ -1,0 +1,82 @@
+PRACTICAL 1 (Lab No. 1-2)
+Installation, Configuration & Customisation of Linux; GCC compiler; Time stamping and makefile
+Student : Muzzammil | Roll No : 2610990061 | BE (CSE), Sem 1 | Chitkara University
+Subject : Fundamentals of Computer Science | CO : CO4
+======================================================================
+(This practical combines three experiments of the practical file: Exp 1, 2 and 3,
+which together make up Lab 1-2 of the lab plan.)
+
+CODE FILE : practical01_code.sh  (one file; creates exp02.c, stamp.c and Makefile itself)
+RUN       : bash practical01_code.sh           (demo only)
+            SETUP=1 bash practical01_code.sh   (also runs apt update/upgrade, installs
+                                                build-essential, sets hostname and alias)
+
+AIM
+a) Install Ubuntu Linux, configure basic settings and customise the environment.
+b) Study basics of the GCC compiler, compile a C program, understand the compilation
+   stages and execute the program.
+c) Print a time stamp from a C program and automate compile + run using a makefile.
+
+CONCEPTS USED
+- Linux: open-source, multi-user, multitasking OS kernel. Ubuntu is a distribution
+  (kernel + utilities + package manager).
+- Configuration: hostname, users, date/time, updates after installation.
+- Customisation: themes, shell prompt, aliases (~/.bashrc).
+- GCC: GNU Compiler Collection. Stages: preprocessing (-E) -> compilation (-S) ->
+  assembly (-c) -> linking. -o sets output name, -Wall enables warnings.
+- time()/ctime(): give current date and time (time stamp).
+- make: builds targets using rules in a Makefile; a target is rebuilt only when a
+  dependency is newer. CC and CFLAGS are variables for the compiler and options.
+
+PROCEDURE
+Part A - Install and configure
+ 1. Download the Ubuntu ISO, create a bootable USB (or a new VirtualBox VM) and boot.
+ 2. Choose language/keyboard, Normal installation, set disk partitioning, create user.
+ 3. After first login:
+      sudo apt update
+      sudo apt upgrade -y
+      sudo apt install build-essential -y
+ 4. Customise:
+      sudo hostnamectl set-hostname chitkara-lab
+      echo "alias ll='ls -l'" >> ~/.bashrc
+      source ~/.bashrc
+ 5. Verify:
+      cat /etc/os-release | head -n 4
+      uname -srm
+      gcc --version | head -n 1
+
+Part B - GCC
+ 1. Write exp02.c (prints Hello World + name, roll no, college).
+ 2. gcc -Wall exp02.c -o exp02      then   ./exp02
+ 3. Stages:  gcc -E exp02.c -o exp02.i   |  gcc -S exp02.c -o exp02.s
+             gcc -c exp02.c -o exp02.o   |  ls
+ 4. Inspect: file exp02 ; size exp02 ; head -n 8 exp02.s
+
+Part C - Time stamp + makefile
+ 1. Write stamp.c using time(NULL) and ctime().
+ 2. Write Makefile (command lines start with a TAB):
+      CC = gcc
+      CFLAGS = -Wall
+      all: stamp
+      stamp: stamp.c
+      <TAB>$(CC) $(CFLAGS) -o stamp stamp.c
+      clean:
+      <TAB>rm -f stamp
+ 3. make ; ./stamp ; make (nothing to do) ; touch stamp.c ; make (rebuilds)
+ 4. ls -l --time-style=long-iso   (shows modification time stamps)
+
+EXPECTED OUTPUT (sample)
+ Hello, World!
+ Name    : Muzzammil
+ Roll No : 2610990061
+ College : Chitkara University
+ Exit status: 0
+ ...
+ make: Nothing to be done for 'all'.      <- second make, source unchanged
+ gcc -Wall -o stamp stamp.c                <- rebuild after touch
+ Program by Muzzammil (2610990061)
+ Executed on: Wed Dec  9 11:16:07 2026
+
+RESULT
+Linux was installed/configured, a C program was compiled through all GCC stages, and a
+makefile automated building and running the time-stamp program.

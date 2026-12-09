@@ -1,0 +1,37 @@
+PRACTICAL 10 (Lab No. 22-23)
+Basic concepts of cloud computing: service models (IaaS, PaaS, SaaS) and deployment models
+Student : Muzzammil | Roll No : 2610990061 | BE (CSE), Sem 1 | Chitkara University
+Subject : Fundamentals of Computer Science | CO : CO5
+======================================================================
+NO CODE FOR THIS PRACTICAL - theory and hands-on activities only.
+
+AIM
+Understand the basic concepts of cloud computing, including the cloud service models
+(IaaS, PaaS, SaaS) and the deployment models, through hands-on activities.
+
+CONCEPTS USED
+- IaaS (Infrastructure as a Service): virtual machines, storage, networks. e.g. AWS EC2.
+- PaaS (Platform as a Service): platform to build and deploy apps. e.g. Google App Engine.
+- SaaS (Software as a Service): ready-to-use software over the internet. e.g. Google Docs.
+- Deployment models: Public, Private, Hybrid and Community cloud.
+- Cloud resources are rented on demand and billed by usage.
+
+COMPARISON OF SERVICE MODELS
+ Model | Provider manages                  | User manages                     | Example
+ ------+-----------------------------------+----------------------------------+------------------
+ IaaS  | Hardware, network, virtualisation | OS, runtime, applications, data  | AWS EC2
+ PaaS  | Hardware, OS, runtime             | Application and data             | Google App Engine
+ SaaS  | Everything                        | Only the use of the software     | Google Docs
+ (User manages the most in IaaS and the least in SaaS.)
+
+HANDS-ON ACTIVITIES
+ 1. SaaS: sign in to Google Docs, create a document titled Muzzammil_2610990061, share it.
+ 2. PaaS: open the Google Cloud console and view the App Engine dashboard.
+ 3. IaaS: open the AWS or Google Cloud console and view the virtual machine (instance) options.
+ 4. Note the deployment model (public / private / hybrid) used in each activity.
+    (All three activities above use the PUBLIC cloud.)
+
+SCREENSHOTS TO TAKE: Google Doc created, App Engine dashboard, VM instance options page.
+
+RESULT
+Cloud service and deployment models were studied and demonstrated through hands-on activities.

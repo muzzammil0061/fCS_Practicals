@@ -1,0 +1,35 @@
+PRACTICAL 7 (Lab No. 14-16)
+Version control concepts and basic Git operations: repository creation, staging, committing, commit history
+Student : Muzzammil | Roll No : 2610990061 | BE (CSE), Sem 1 | Chitkara University
+Subject : Fundamentals of Computer Science | CO : CO5
+======================================================================
+CODE FILE : practical07_code.sh      RUN : bash practical07_code.sh
+(Install Git first if needed: sudo apt install git)
+
+AIM
+Understand version control and perform fundamental Git operations: create a repository,
+stage, commit and view commit history.
+
+CONCEPTS USED
+- Version control : records changes so earlier versions can be recovered.
+- Repository      : git init creates a repository storing the project history.
+- Staging         : git add selects the changes for the next commit.
+- Commit          : git commit saves a snapshot; git log shows the history.
+- git status shows whether files are untracked, staged or committed.
+
+PROCEDURE
+ 1. git config --global user.name "Muzzammil"
+    git config --global user.email "muzzammil.2610990061@chitkara.edu.in"
+ 2. mkdir project ; cd project ; git init
+    echo "Practical file of Muzzammil" > readme.txt
+ 3. git status ; git add readme.txt ; git commit -m "Add readme file"
+ 4. echo "Chitkara University" >> readme.txt
+    git add readme.txt ; git commit -m "Add college name"
+ 5. git log --oneline
+
+EXPECTED OUTPUT (sample; commit IDs will differ)
+ 9253aac Add college name
+ dfbec78 Add readme file
+
+RESULT
+A Git repository was created and two commits were made and viewed in the history.

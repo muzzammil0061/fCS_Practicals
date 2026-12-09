@@ -1,0 +1,39 @@
+PRACTICAL 9 (Lab No. 20-21)
+Create and manage a GitHub repository; synchronise local and remote repositories using basic Git commands
+Student : Muzzammil | Roll No : 2610990061 | BE (CSE), Sem 1 | Chitkara University
+Subject : Fundamentals of Computer Science | CO : CO5
+======================================================================
+CODE FILE : practical09_code.sh
+RUN       : bash practical09_code.sh        (offline demo: a local bare repo acts as the remote)
+            REMOTE=https://github.com/<username>/spc-lab.git bash practical09_code.sh
+                                            (real GitHub repo; needs login/token)
+
+AIM
+Create and manage a GitHub repository and synchronise local and remote repositories
+using basic Git commands.
+
+CONCEPTS USED
+- GitHub : web platform hosting remote Git repositories.
+- Remote : git remote add origin <url> links local repo to the remote one.
+- Push   : git push uploads local commits to the remote.
+- Clone / Pull : git clone copies a remote repo; git pull fetches new commits.
+
+PROCEDURE
+ 1. On GitHub: New repository -> name "spc-lab" -> Public -> Create repository.
+ 2. Local:  mkdir spc-lab ; cd spc-lab ; git init
+            echo "Muzzammil - 2610990061" > about.txt
+            git add about.txt ; git commit -m "First commit"
+ 3. git remote add origin https://github.com/<username>/spc-lab.git
+    git branch -M main
+    git push -u origin main
+ 4. git clone https://github.com/<username>/spc-lab.git spc-lab-copy
+ 5. Make a change in one copy -> git add / commit / git push ;
+    in the other copy -> git pull
+
+EXPECTED OUTPUT (sample)
+ * [new branch]      main -> main
+ a53504f..387f829  main -> main
+ Fast-forward ... about.txt | 1 +
+
+RESULT
+The local and remote repositories were linked and kept in sync with push, clone and pull.

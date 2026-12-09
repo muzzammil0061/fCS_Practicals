@@ -1,0 +1,35 @@
+PRACTICAL 2 (Lab No. 3-4)
+Basic Commands of Linux OS: Navigation (ls, cd), File manipulation (cp, mv, rm), Viewing (cat, less), whereis
+Student : Muzzammil | Roll No : 2610990061 | BE (CSE), Sem 1 | Chitkara University
+Subject : Fundamentals of Computer Science | CO : CO4
+======================================================================
+CODE FILE : practical02_code.sh      RUN : bash practical02_code.sh
+
+AIM
+Execute the basic Linux commands for navigation (ls, cd), file manipulation
+(cp, mv, rm) and viewing (cat, less), along with whereis and their options.
+
+CONCEPTS USED
+- Navigation : ls lists a directory (-l long, -a hidden files); cd changes directory.
+- Manipulation: cp copies, mv moves/renames, rm deletes (rm -i asks confirmation).
+- Viewing    : cat prints a file; less shows it page by page (q to quit).
+- Location   : whereis shows the binary/manual location of a command.
+
+PROCEDURE
+ 1. mkdir practice ; cd practice
+    echo "Name: Muzzammil" > student.txt
+    echo "Roll No: 2610990061" >> student.txt
+    echo "College: Chitkara University" >> student.txt
+ 2. ls -l ; ls -a
+ 3. cat student.txt ; less student.txt
+ 4. cp student.txt backup.txt ; mv backup.txt details.txt ; rm details.txt ; ls
+ 5. whereis ls
+
+EXPECTED OUTPUT (sample)
+ Name: Muzzammil
+ Roll No: 2610990061
+ College: Chitkara University
+ ls: /usr/bin/ls /usr/share/man/man1/ls.1.gz     (whereis output, path may vary)
+
+RESULT
+Navigation, file manipulation and viewing commands were executed successfully.
